@@ -10,3 +10,6 @@ _source-images
 
 # Local audit report and screenshots
 audit
+
+.vercel
+.env*
