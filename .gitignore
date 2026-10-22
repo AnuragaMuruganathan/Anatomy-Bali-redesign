@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# Full-resolution photo masters (kept locally, not deployed)
+_source-images
+
+# Local audit report and screenshots
+audit

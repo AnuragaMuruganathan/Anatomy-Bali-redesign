@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f6f2;
+  --color-ink: #100544;
+  --color-crimson: #8b0521;
+  --color-ink-70: rgb(16 5 68 / 0.7);
+  --color-ink-15: rgb(16 5 68 / 0.15);
+  --color-paper-60: rgb(247 246 242 / 0.6);
+  --color-paper-20: rgb(247 246 242 / 0.2);
+
+  --font-sans: var(--font-syncopate), "Arial Black", sans-serif;
+  /* Long-form reading text only (T&C clauses); Syncopate's lowercase is not legible at paragraph length */
+  --font-text: var(--font-dm-sans), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 15px;
+    }
+  }
+
+  button {
+    text-transform: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-crimson);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* The logo treatment: Syncopate 700, tight, uppercase */
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  .section-y {
+    padding-block: clamp(40px, 6vw, 96px);
+  }
+
+  .gutter {
+    padding-inline: clamp(16px, 3vw, 48px);
+  }
+
+  /* Deck-chair stripe, echoing the photographs */
+  .stripe {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0 clamp(18px, 2.4vw, 34px),
+      var(--color-paper) clamp(18px, 2.4vw, 34px) clamp(36px, 4.8vw, 68px)
+    );
+  }
+
+  /* Navy tint for the black and white photographs: recolours the mid-tones, keeps true blacks and whites */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+  }
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    mix-blend-mode: color;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Ink curtain that lifts on the first page load */
+  .curtain {
+    transform-origin: top;
+    animation: curtain-lift 0.6s var(--ease-in-out-quart) 0.05s forwards;
+  }
+
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted currentColor;
+    opacity: 0.35;
+    transform: translateY(-0.3em);
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+@keyframes curtain-lift {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    /* 0s, not 0.01ms: a non-zero duration turns every property into a transition and stalls layout reads */
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
